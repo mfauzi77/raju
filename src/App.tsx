@@ -103,7 +103,6 @@ export default function App() {
       <header className="px-6 py-4 bg-white border-bottom border-neutral-100 flex justify-between items-center z-10">
         <div>
           <h1 className="text-lg font-bold tracking-tight text-neutral-800 leading-tight">Silsilah Keluarga Besar Rais & Juminah</h1>
-          <p className="text-[10px] text-neutral-500 italic">Keluarga Besar Dukri & Ahmad</p>
         </div>
         <button 
           onClick={() => {

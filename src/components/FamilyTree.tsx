@@ -273,8 +273,10 @@ export default function FamilyTree({ persons, onNodeClick, onLongPress }: Family
           .attr('cy', -40)
           .attr('r', avatarSize / 2);
 
-        if (isSpouse) {
-          // Display "MENANTU" text for spouses
+        const isAncestor = ['dukri', 'tini', 'ahmad', 'tarmah'].includes(p.id);
+
+        if (isAncestor) {
+          // Display "Canggah" text for top-level ancestors
           card.append('circle')
             .attr('cx', 0)
             .attr('cy', -40)
@@ -289,7 +291,24 @@ export default function FamilyTree({ persons, onNodeClick, onLongPress }: Family
             .attr('font-size', '10px')
             .attr('font-weight', '900')
             .attr('fill', genderColor)
-            .text('MENANTU');
+            .text('CANGGAH');
+        } else if (isSpouse) {
+          // Display "SUAMI" or "ISTRI" text for spouses
+          card.append('circle')
+            .attr('cx', 0)
+            .attr('cy', -40)
+            .attr('r', avatarSize / 2)
+            .attr('fill', 'white');
+
+          card.append('text')
+            .attr('x', 0)
+            .attr('y', -40)
+            .attr('dy', '.35em')
+            .attr('text-anchor', 'middle')
+            .attr('font-size', '10px')
+            .attr('font-weight', '900')
+            .attr('fill', genderColor)
+            .text(p.gender === 'male' ? 'SUAMI' : 'ISTRI');
         } else if (p.birthOrder) {
           // Display birth order text
           card.append('circle')
